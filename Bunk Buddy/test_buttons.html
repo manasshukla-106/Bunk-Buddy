@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  .test-section { margin: 2rem 0; }
+  button { padding: 0.5rem 1rem; margin: 0.5rem; }
+  .result { margin-top: 1rem; display: none; }
+  .result.show { display: block; }
+</style>
+</head>
+<body>
+  <div class="test-section">
+    <input type="number" id="total" placeholder="Total" value="50" required>
+    <input type="number" id="attended" placeholder="Attended" value="40" required>
+    <button id="testBtn">Test Button</button>
+  </div>
+  <div id="result" class="result">
+    <p>Test results will appear here</p>
+  </div>
+  <script>
+    document.getElementById('testBtn').addEventListener('click', function() {
+      const total = parseInt(document.getElementById('total').value);
+      const attended = parseInt(document.getElementById('attended').value);
+      if (attended > total) {
+        alert('Invalid: attended > total');
+        return;
+      }
+      const percentage = (attended / total) * 100;
+      document.getElementById('result').innerHTML = `<p>Percentage: ${percentage}%</p>`;
+      document.getElementById('result').classList.add('show');
+    });
+  </script>
+</body>
+</html>
